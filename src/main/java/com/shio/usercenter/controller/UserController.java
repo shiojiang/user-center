@@ -71,14 +71,10 @@ public class UserController {
     }
 
     @PostMapping("/logout")
-    public BaseResponse<Integer> userLogout(HttpServletRequest request) {
-        if (request == null) {
-            return null;
-        }
+    public BaseResponse<Void> userLogout(HttpServletRequest request) {
+        userService.userLogout(request);
 
-        int result = userService.userLogout(request);
-
-        return ResultUtils.success(result);
+        return ResultUtils.success(null);
     }
 
     @GetMapping("/current")
@@ -94,7 +90,10 @@ public class UserController {
         // 从库中取用户最新信息
         long userId = currentUser.getId();
         User user = userService.getById(userId);
-        // TODO 待优化：校验用户是否合法 如状态是否封号
+        if (user == null) {
+            throw new BusinessException(ErrorCode.USER_NOT_FOUND);
+        }
+        // TODO 待优化：校验用户是否合法 如状态userStatus是否封号 这个后续做
         User safetyUser = userService.getSafetyUser(user);
 
         return ResultUtils.success(safetyUser);

@@ -12,6 +12,7 @@ public enum ErrorCode {
     NOT_LOGIN(40100, "未登录", ""),
     LOGIN_ERROR(40101, "登录失败", ""),
     NO_AUTH(40300, "无权限", ""),
+    USER_NOT_FOUND(40400, "用户不存在", ""),
     SYSTEM_ERROR(50000, "系统内部异常", "");
 
     private final int code;
