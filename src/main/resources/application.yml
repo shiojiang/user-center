@@ -10,6 +10,7 @@ spring:
 server:
   port: 8080
   servlet:
+    context-path: /api # 应用级前缀，接口路径为 /api/user/**
     session:
       timeout: 1d
 mybatis-plus:
