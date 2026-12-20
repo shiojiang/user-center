@@ -1,0 +1,7 @@
+# 生产配置：仅保留与公共配置 application.yml 不同的数据库配置
+# 敏感信息通过环境变量注入，不写入文件；其余配置（server / mybatis-plus 等）继承公共配置
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
