@@ -1,10 +1,10 @@
 -- auto-generated definition
-create table user
+create table if not exists user
 (
     id           bigint auto_increment comment 'id'
         primary key,
     username     varchar(256)                       null comment '用户名',
-    userAccount  varchar(256)                       null comment '账户',
+    userAccount  varchar(256)                       not null comment '账户' unique,
     avatarUrl    varchar(1024)                      null comment '头像',
     gender       tinyint                            null comment '性别',
     userPassword varchar(512)                       not null comment '密码',
